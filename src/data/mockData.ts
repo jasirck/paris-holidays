@@ -15,7 +15,7 @@ export const DESTINATIONS: Destination[] = [
       'https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80',
     ],
-    startingPrice: 2490,
+    startingPrice: 210000,
     duration: '8 Days / 7 Nights',
     bestSeason: 'April – October',
     currency: 'Euro (€)',
@@ -44,7 +44,7 @@ export const DESTINATIONS: Destination[] = [
       'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
     ],
-    startingPrice: 2850,
+    startingPrice: 240000,
     duration: '7 Days / 6 Nights',
     bestSeason: 'Year-Round (Summer Hikes / Winter Skiing)',
     currency: 'Swiss Franc (CHF)',
@@ -71,7 +71,7 @@ export const DESTINATIONS: Destination[] = [
     gallery: [
       'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80',
     ],
-    startingPrice: 2350,
+    startingPrice: 198000,
     duration: '7 Days / 6 Nights',
     bestSeason: 'May – September',
     currency: 'Euro (€)',
@@ -98,7 +98,7 @@ export const DESTINATIONS: Destination[] = [
     gallery: [
       'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80',
     ],
-    startingPrice: 3200,
+    startingPrice: 269000,
     duration: '9 Days / 8 Nights',
     bestSeason: 'March – May & October – November',
     currency: 'Japanese Yen (¥)',
@@ -125,7 +125,7 @@ export const DESTINATIONS: Destination[] = [
     gallery: [
       'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80',
     ],
-    startingPrice: 3890,
+    startingPrice: 325000,
     duration: '6 Days / 5 Nights',
     bestSeason: 'November – April',
     currency: 'US Dollar (USD) / Maldivian Rufiyaa',
@@ -136,7 +136,7 @@ export const DESTINATIONS: Destination[] = [
       { name: 'Sandbank Stargazing Experience', description: 'Exclusive secluded candlelit dinner on an uninhabited sandbank.' }
     ],
     isFeatured: true,
-    bentoSpan: 'standard',
+    bentoSpan: 'wide',
     rating: 4.98,
     reviewsCount: 88,
   },
@@ -152,7 +152,7 @@ export const DESTINATIONS: Destination[] = [
     gallery: [
       'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80',
     ],
-    startingPrice: 1980,
+    startingPrice: 165000,
     duration: '5 Days / 4 Nights',
     bestSeason: 'October – April',
     currency: 'UAE Dirham (AED)',
@@ -162,7 +162,8 @@ export const DESTINATIONS: Destination[] = [
       { name: 'Burj Khalifa & Dubai Fountain', description: 'The tallest building on earth accompanied by synchronized water and light choreography.' },
       { name: 'Dubai Desert Conservation Reserve', description: 'Dune exploration in vintage Land Rovers followed by fine outdoor dining.' }
     ],
-    isFeatured: false,
+    isFeatured: true,
+    bentoSpan: 'wide',
     rating: 4.85,
     reviewsCount: 76,
   }
@@ -179,8 +180,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
     region: 'Europe',
     durationDays: 8,
     durationNights: 7,
-    price: 2490,
-    originalPrice: 2850,
+    price: 210000,
+    originalPrice: 240000,
     discountPercent: 12,
     travelTheme: 'Luxury',
     hotelRating: 5,
@@ -201,7 +202,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
       '7 Nights luxury 5-star hotel accommodations with daily buffet breakfast',
       'Private guided tours of Eiffel Tower, Louvre, and Mount Titlis',
       'First-class rail tickets between Paris and Switzerland',
-      '24/7 dedicated PARiS Holidays concierge concierge phone support'
+      '24/7 dedicated PARiS Holidays concierge phone support'
     ],
     exclusions: [
       'Personal discretionary expenses and alcoholic beverages outside scheduled tastings',
@@ -290,8 +291,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
     region: 'Europe',
     durationDays: 7,
     durationNights: 6,
-    price: 2350,
-    originalPrice: 2590,
+    price: 198000,
+    originalPrice: 218000,
     discountPercent: 9,
     travelTheme: 'Honeymoon',
     hotelRating: 5,
@@ -388,8 +389,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
     region: 'Asia',
     durationDays: 9,
     durationNights: 8,
-    price: 3200,
-    originalPrice: 3500,
+    price: 269000,
+    originalPrice: 295000,
     discountPercent: 8,
     travelTheme: 'Cultural',
     hotelRating: 5,
@@ -502,8 +503,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
     region: 'Tropical Islands',
     durationDays: 6,
     durationNights: 5,
-    price: 3890,
-    originalPrice: 4250,
+    price: 325000,
+    originalPrice: 355000,
     discountPercent: 8,
     travelTheme: 'Luxury',
     hotelRating: 5,
@@ -616,3 +617,4 @@ export const TESTIMONIALS: Testimonial[] = [
     quote: 'Traveling with children through Japan could have been overwhelming, but the private guides and seamless bullet train bookings made it effortless. PARiS Holidays is our go-to agency forever.'
   }
 ];
+

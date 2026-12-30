@@ -20,7 +20,7 @@ export interface Destination {
   highlights: string[];
   topAttractions: { name: string; description: string }[];
   isFeatured?: boolean;
-  bentoSpan?: 'featured' | 'standard' | 'tall';
+  bentoSpan?: 'featured' | 'standard' | 'tall' | 'wide';
   rating: number;
   reviewsCount: number;
 }
@@ -74,6 +74,17 @@ export interface Testimonial {
   quote: string;
 }
 
+export type InquiryStatus = 'New' | 'Contacted' | 'Quoted' | 'Confirmed' | 'Archived';
+
+export interface InquiryRecord extends InquiryFormData {
+  id: string;
+  referenceId: string;
+  status: InquiryStatus;
+  createdAt: string;
+  source: 'quote-drawer' | 'contact-page';
+  internalNotes?: string;
+}
+
 export interface InquiryFormData {
   packageId?: string;
   packageName?: string;
@@ -88,3 +99,4 @@ export interface InquiryFormData {
   hotelPreference: '4-Star' | '5-Star Luxury' | 'Boutique Villa';
   specialRequests?: string;
 }
+
