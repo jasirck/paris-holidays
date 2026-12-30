@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Clock, Star, Plane, Hotel, Check, ArrowRight } from 'lucide-react';
 import type { TourPackage } from '../../types/travel';
 import { Badge } from '../ui/Badge';
+import { formatCurrency } from '../../lib/format';
 
 export interface PackageCardProps {
   pkg: TourPackage;
@@ -11,18 +12,18 @@ export interface PackageCardProps {
 
 export const PackageCard: React.FC<PackageCardProps> = ({ pkg, onQuickInquire }) => {
   return (
-    <article className="group bg-white rounded-2xl overflow-hidden border border-[#E1E7EF] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col text-left">
-      
-      {/* Top Image Container */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
+    <article className="group bg-white rounded-2xl overflow-hidden border border-border-gray hover:border-navy-primary/25 shadow-subtle hover:shadow-card transition-[border-color,box-shadow] duration-200 flex flex-col text-left">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-blue-light">
         <img
           src={pkg.heroImage}
           alt={pkg.title}
+          width={800}
+          height={500}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          decoding="async"
+          className="h-full w-full object-cover"
         />
 
-        {/* Badges Overlay */}
         <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 z-10">
           {pkg.badgeText && (
             <Badge variant="red" size="sm">
@@ -34,101 +35,94 @@ export const PackageCard: React.FC<PackageCardProps> = ({ pkg, onQuickInquire })
           </Badge>
         </div>
 
-        {/* Duration Chip */}
         <div className="absolute bottom-3 left-3 z-10">
           <Badge variant="glass" size="sm">
-            <Clock className="w-3.5 h-3.5" />
-            <span>{pkg.durationDays}D / {pkg.durationNights}N</span>
+            <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="tabular-nums">{pkg.durationDays}D / {pkg.durationNights}N</span>
           </Badge>
         </div>
 
-        {/* Rating Chip */}
         <div className="absolute bottom-3 right-3 z-10">
           <Badge variant="glass" size="sm">
-            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-            <span className="font-semibold">{pkg.rating}</span>
-            <span className="text-gray-300">({pkg.reviewsCount})</span>
+            <Star className="w-3.5 h-3.5 fill-current text-white" aria-hidden="true" />
+            <span className="font-semibold tabular-nums">{pkg.rating}</span>
+            <span className="text-gray-200 tabular-nums">({pkg.reviewsCount})</span>
           </Badge>
         </div>
       </div>
 
-      {/* Card Content Body */}
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
-          <span className="text-xs font-semibold text-[#637187] uppercase tracking-wider block mb-1">
+          <span className="text-xs font-medium text-text-muted block mb-1">
             {pkg.destinationName}
           </span>
 
-          <h3 className="text-lg font-bold font-heading text-[#002050] group-hover:text-[#C80818] transition-colors leading-snug">
+          <h3 className="text-lg font-semibold font-heading text-navy-primary group-hover:text-red-brand transition-colors leading-snug">
             {pkg.title}
           </h3>
 
-          {/* Quick Perks Strip */}
-          <div className="mt-3 flex items-center gap-3 text-xs text-[#17243A]">
-            <div className="flex items-center gap-1 text-[#002050]">
-              <Hotel className="w-3.5 h-3.5 text-[#C80818]" />
+          <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-text-primary">
+            <div className="flex items-center gap-1.5 text-navy-primary">
+              <Hotel className="w-3.5 h-3.5 text-red-brand shrink-0" aria-hidden="true" />
               <span className="font-semibold">{pkg.hotelRating}-Star Luxury</span>
             </div>
             {pkg.flightIncluded && (
-              <div className="flex items-center gap-1 text-[#002050]">
-                <Plane className="w-3.5 h-3.5 text-[#C80818]" />
+              <div className="flex items-center gap-1.5 text-navy-primary">
+                <Plane className="w-3.5 h-3.5 text-red-brand shrink-0" aria-hidden="true" />
                 <span className="font-semibold">Flights Included</span>
               </div>
             )}
           </div>
 
-          {/* Bullet Highlights */}
-          <ul className="mt-3.5 space-y-1.5 text-xs text-[#637187]">
-            {pkg.highlights.slice(0, 2).map((item, idx) => (
-              <li key={idx} className="flex items-start gap-1.5 line-clamp-1">
-                <Check className="w-3.5 h-3.5 text-[#002050] shrink-0 mt-0.5" />
-                <span>{item}</span>
+          <ul className="mt-3.5 space-y-1.5 text-xs text-text-muted">
+            {pkg.highlights.slice(0, 2).map((item) => (
+              <li key={item} className="flex items-start gap-1.5 min-w-0">
+                <Check className="w-3.5 h-3.5 text-navy-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="line-clamp-1">{item}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Price & Action Strip */}
-        <div className="mt-5 pt-4 border-t border-[#E1E7EF] flex items-center justify-between">
-          <div>
+        <div className="mt-5 pt-4 border-t border-border-gray flex items-center justify-between gap-2">
+          <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] uppercase tracking-wider text-[#637187] font-medium">
+              <span className="text-xs text-text-muted font-medium">
                 From
               </span>
               {pkg.originalPrice && (
-                <span className="text-xs text-[#637187] line-through font-mono tabular-nums">
-                  ${pkg.originalPrice.toLocaleString()}
+                <span className="text-xs text-text-muted line-through tabular-nums">
+                  {formatCurrency(pkg.originalPrice)}
                 </span>
               )}
             </div>
             <div className="flex items-baseline gap-1">
-              <span className="text-xl font-bold text-[#002050] font-mono tabular-nums">
-                ${pkg.price.toLocaleString()}
+              <span className="text-xl font-bold text-navy-primary font-heading tabular-nums">
+                {formatCurrency(pkg.price)}
               </span>
-              <span className="text-xs text-[#637187]">/ person</span>
+              <span className="text-xs text-text-muted">/ person</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {onQuickInquire && (
               <button
                 type="button"
                 onClick={() => onQuickInquire(pkg)}
-                className="px-3 py-1.5 text-xs font-semibold text-[#002050] bg-[#EAF0F8] hover:bg-[#002050] hover:text-white rounded-lg transition-colors"
+                className="min-h-11 px-3.5 text-xs font-semibold text-navy-primary bg-blue-light hover:bg-navy-primary hover:text-white rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-primary focus-visible:ring-offset-2"
               >
                 Inquire
               </button>
             )}
             <Link
               to={`/packages/${pkg.slug}`}
-              className="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-bold text-white bg-[#002050] hover:bg-[#001638] rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002050]"
+              className="inline-flex items-center gap-1 min-h-11 px-3.5 text-xs font-bold text-white bg-navy-primary hover:bg-navy-deep rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-primary focus-visible:ring-offset-2"
             >
               <span>Details</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
         </div>
-
       </div>
     </article>
   );

@@ -16,3 +16,4 @@
 - Accessibility-first query priorities: `getByRole`, `getByLabelText`, `getByText`.
 - `user-event` for simulated user interactions.
 - Run `pnpm test` and `pnpm build` before committing changes.
+

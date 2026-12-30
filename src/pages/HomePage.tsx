@@ -1,211 +1,219 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, Compass, ShieldCheck, Award, HeartHandshake, Sparkles, ArrowRight, Star, Clock } from 'lucide-react';
+import { Search, Compass, ShieldCheck, Award, HeartHandshake, ArrowRight, Star, Clock } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { BentoGrid } from '../components/destinations/BentoGrid';
 import { BentoCard } from '../components/destinations/BentoCard';
 import { PackageCard } from '../components/packages/PackageCard';
-import { DESTINATIONS, TOUR_PACKAGES, TESTIMONIALS } from '../data/mockData';
+import { useTravelData } from '../context/TravelDataContext';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import type { Region } from '../types/travel';
 
 export interface HomePageProps {
   onOpenInquiry: (packageContext?: { id?: string; title?: string; destination?: string }) => void;
 }
 
+const PACKAGE_TABS = ['All', 'Europe', 'Asia', 'Tropical Islands', 'Honeymoon'] as const;
+
 export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry }) => {
+  useDocumentMeta({
+    title: 'PARiS Holidays | Luxury Travel & Bespoke Tour Packages',
+    description:
+      'Crafted journeys, luxury holiday packages, and curated international tours by PARiS Holidays. Dream. Plan. Travel.',
+  });
+
+  const { destinations, packages, testimonials } = useTravelData();
   const navigate = useNavigate();
   const [searchDestination, setSearchDestination] = useState('');
   const [selectedMonth, setSelectedMonth] = useState('');
   const [activeTab, setActiveTab] = useState<string>('All');
 
-  const featuredDestinations = DESTINATIONS.filter((d) => d.isFeatured);
+  const featuredDestinations = destinations.filter((d) => d.isFeatured);
 
-  const filteredPackages = activeTab === 'All'
-    ? TOUR_PACKAGES
-    : activeTab === 'Honeymoon'
-    ? TOUR_PACKAGES.filter((p) => p.travelTheme === 'Honeymoon')
-    : TOUR_PACKAGES.filter((p) => p.region === activeTab as Region);
+  const filteredPackages =
+    activeTab === 'All'
+      ? packages
+      : activeTab === 'Honeymoon'
+      ? packages.filter((p) => p.travelTheme === 'Honeymoon')
+      : packages.filter((p) => p.region === (activeTab as Region));
 
   const handleHeroSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    navigate(`/packages?search=${encodeURIComponent(searchDestination)}&month=${encodeURIComponent(selectedMonth)}`);
+    const params = new URLSearchParams();
+    if (searchDestination.trim()) params.set('search', searchDestination.trim());
+    if (selectedMonth) params.set('month', selectedMonth);
+    const query = params.toString();
+    navigate(query ? `/packages?${query}` : '/packages');
   };
 
   return (
     <div className="w-full flex flex-col">
-      
       {/* 1.0 IMMERSIVE HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-[#001638] text-white">
-        {/* Background Editorial Image */}
+      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-navy-deep text-white">
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=2000&q=85"
-            alt="Paris Architecture and Eiffel Tower at Sunset"
-            className="w-full h-full object-cover opacity-45 scale-105 animate-in fade-in duration-1000"
+            alt="Paris architecture and the Eiffel Tower at sunset"
+            width={2000}
+            height={1333}
+            fetchPriority="high"
+            loading="eager"
+            className="w-full h-full object-cover opacity-50"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#001638] via-[#001638]/40 to-[#001638]/60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/45 to-navy-deep/65" aria-hidden="true" />
         </div>
 
-        {/* Hero Content Container */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center flex flex-col items-center">
-          
-          {/* Subtle Tagline Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-semibold tracking-wider uppercase text-white mb-6 animate-in slide-in-from-bottom-3 duration-500">
-            <Sparkles className="w-3.5 h-3.5 text-[#C80818]" />
-            <span>DREAM. PLAN. TRAVEL.</span>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 text-left w-full flex flex-col items-start">
+          {/* Brand hairline signature + location cue */}
+          <div className="inline-flex items-center gap-2.5 text-xs font-medium text-gray-200 mb-6 anim-rise-in">
+            <span className="w-1.5 h-1.5 rounded-full bg-red-brand shrink-0" aria-hidden="true" />
+            <span>Paris · Zurich · Kyoto · Maldives</span>
           </div>
 
-          {/* Main Editorial Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold font-heading tracking-tight max-w-4xl text-balance leading-[1.1] animate-in slide-in-from-bottom-4 duration-700">
-            Crafted Journeys. <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-gray-300">
-              Unforgettable Horizons.
-            </span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium font-heading tracking-[-0.03em] max-w-3xl leading-[1.08] anim-rise-in">
+            Private journeys across Europe, Japan, and the Maldives
           </h1>
 
-          {/* Supporting Subhead */}
-          <p className="mt-6 text-base sm:text-lg md:text-xl text-gray-200 max-w-2xl text-balance leading-relaxed animate-in slide-in-from-bottom-5 duration-700">
-            Bespoke international holiday packages, private luxury tours, and curated travel experiences orchestrated by your personal concierge.
+          <p className="mt-5 text-base sm:text-lg text-gray-200 max-w-xl leading-relaxed anim-rise-in">
+            Multi-city itineraries, vetted 4- and 5-star stays, private transfers, and one travel specialist who handles the details from departure to return.
           </p>
 
           {/* Floating Search Interface (Selective Glassmorphism) */}
-          <div className="mt-10 w-full max-w-4xl bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-2xl border border-white/40 text-[#17243A] animate-in slide-in-from-bottom-6 duration-700">
-            <form onSubmit={handleHeroSearch} className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-              
-              {/* Destination Input */}
-              <div className="text-left px-3 py-2 border border-[#E1E7EF] rounded-xl bg-white hover:border-[#002050]/40 transition-colors">
-                <label htmlFor="search-dest" className="text-[11px] font-bold text-[#637187] uppercase tracking-wider block">
-                  Where to?
+          <div className="mt-10 w-full max-w-4xl bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-elevated border border-white/40 text-text-primary anim-rise-in">
+            <form onSubmit={handleHeroSearch} className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
+              <div className="text-left px-3.5 py-2.5 border border-border-gray rounded-xl bg-white hover:border-navy-primary/40 focus-within:ring-2 focus-within:ring-navy-primary transition-colors">
+                <label htmlFor="search-dest" className="text-xs font-medium text-text-muted block">
+                  Destination
                 </label>
                 <div className="flex items-center gap-2 mt-1">
-                  <Compass className="w-4 h-4 text-[#002050] shrink-0" />
+                  <Compass className="w-4 h-4 text-text-muted shrink-0" aria-hidden="true" />
                   <input
                     id="search-dest"
+                    name="destination"
                     type="text"
-                    placeholder="e.g. Paris, Switzerland, Japan..."
+                    autoComplete="off"
+                    placeholder="Paris, Switzerland, Japan"
                     value={searchDestination}
                     onChange={(e) => setSearchDestination(e.target.value)}
-                    className="w-full text-sm font-medium text-[#17243A] placeholder:text-gray-400 bg-transparent focus:outline-none"
+                    className="w-full text-sm font-medium text-text-primary placeholder:text-text-muted/70 bg-transparent focus:outline-none"
                   />
                 </div>
               </div>
 
-              {/* Travel Period / Month */}
-              <div className="text-left px-3 py-2 border border-[#E1E7EF] rounded-xl bg-white hover:border-[#002050]/40 transition-colors">
-                <label htmlFor="search-month" className="text-[11px] font-bold text-[#637187] uppercase tracking-wider block">
-                  When?
+              <div className="text-left px-3.5 py-2.5 border border-border-gray rounded-xl bg-white hover:border-navy-primary/40 focus-within:ring-2 focus-within:ring-navy-primary transition-colors">
+                <label htmlFor="search-month" className="text-xs font-medium text-text-muted block">
+                  Travel month
                 </label>
                 <div className="flex items-center gap-2 mt-1">
-                  <Clock className="w-4 h-4 text-[#002050] shrink-0" />
+                  <Clock className="w-4 h-4 text-text-muted shrink-0" aria-hidden="true" />
                   <select
                     id="search-month"
+                    name="month"
                     value={selectedMonth}
                     onChange={(e) => setSelectedMonth(e.target.value)}
-                    className="w-full text-sm font-medium text-[#17243A] bg-transparent focus:outline-none cursor-pointer"
+                    className="w-full text-sm font-medium text-text-primary bg-white focus:outline-none cursor-pointer"
                   >
-                    <option value="">Any Season / Flexible</option>
-                    <option value="May">May 2026</option>
-                    <option value="Jun">June 2026</option>
-                    <option value="Jul">July 2026</option>
-                    <option value="Aug">August 2026</option>
-                    <option value="Sep">September 2026</option>
-                    <option value="Oct">October 2026</option>
+                    <option value="">Any season</option>
+                    <option value="Mar">March 2027</option>
+                    <option value="Apr">April 2027</option>
+                    <option value="May">May 2027</option>
+                    <option value="Jun">June 2027</option>
+                    <option value="Jul">July 2027</option>
+                    <option value="Aug">August 2027</option>
+                    <option value="Sep">September 2027</option>
+                    <option value="Oct">October 2027</option>
+                    <option value="Nov">November 2027</option>
                   </select>
                 </div>
               </div>
 
-              {/* Search CTA Button */}
               <Button
                 variant="accentRed"
                 size="lg"
                 type="submit"
-                className="w-full h-full min-h-[52px] justify-center text-base"
+                className="w-full h-full min-h-14 text-sm sm:text-base"
               >
-                <Search className="w-4 h-4" />
-                <span>Search Experiences</span>
+                <Search className="w-4 h-4" aria-hidden="true" />
+                <span>Search packages</span>
               </Button>
             </form>
 
-            {/* Quick Filter Tags */}
-            <div className="mt-3.5 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-[#637187]">
-              <span className="font-semibold text-[#002050]">Trending Searches:</span>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-text-muted">
+              <span className="font-medium text-navy-primary">Popular:</span>
               <button
                 type="button"
                 onClick={() => setSearchDestination('Paris')}
-                className="hover:text-[#C80818] underline underline-offset-2"
+                className="hover:text-red-brand underline underline-offset-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-primary rounded px-1"
               >
-                Paris & Riviera
+                Paris &amp; Riviera
               </button>
-              <span>•</span>
+              <span aria-hidden="true">·</span>
               <button
                 type="button"
                 onClick={() => setSearchDestination('Swiss Alps')}
-                className="hover:text-[#C80818] underline underline-offset-2"
+                className="hover:text-red-brand underline underline-offset-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-primary rounded px-1"
               >
-                Swiss Alps Glacier Express
+                Swiss Alps
               </button>
-              <span>•</span>
+              <span aria-hidden="true">·</span>
               <button
                 type="button"
                 onClick={() => setSearchDestination('Maldives')}
-                className="hover:text-[#C80818] underline underline-offset-2"
+                className="hover:text-red-brand underline underline-offset-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-primary rounded px-1"
               >
-                Maldives Overwater
+                Maldives
               </button>
             </div>
           </div>
 
-          {/* Trust Indicators Strip */}
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs text-gray-300">
+          <div className="mt-8 flex flex-wrap items-center gap-6 text-xs text-gray-200">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>100% Bonded & Insured Tours</span>
+              <ShieldCheck className="w-4 h-4 text-gray-200" aria-hidden="true" />
+              <span>Itemized pricing before deposit</span>
             </div>
             <div className="flex items-center gap-2">
-              <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-              <span>4.95/5 Rating from 500+ Travelers</span>
+              <Star className="w-4 h-4 text-gray-200" aria-hidden="true" />
+              <span>Private parties only</span>
             </div>
             <div className="flex items-center gap-2">
-              <HeartHandshake className="w-4 h-4 text-[#C80818]" />
-              <span>24/7 Dedicated Concierge Support</span>
+              <HeartHandshake className="w-4 h-4 text-gray-200" aria-hidden="true" />
+              <span>24/7 trip desk support</span>
             </div>
           </div>
-
         </div>
       </section>
 
       {/* 2.0 CURATED DESTINATIONS BENTO GRID */}
-      <section className="py-20 bg-[#F7F9FC]">
+      <section className="py-20 bg-canvas-soft">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 text-left">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 text-left">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#C80818] uppercase tracking-wider mb-2">
-                <span>Curated Escapes</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-[#002050] leading-tight">
-                Explore Iconic Global Destinations
+              <span className="text-xs font-medium text-red-brand block mb-2">
+                Destinations
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-medium font-heading text-navy-primary leading-tight tracking-[-0.02em]">
+                Where our travelers go
               </h2>
-              <p className="mt-2 text-sm text-[#637187] max-w-xl">
-                From historical grand capitals to pristine private atolls, each journey is handcrafted with privileged access and 5-star luxury.
+              <p className="mt-2 text-sm text-text-muted max-w-xl">
+                Six regions planned directly with local guides, rail operators, and hotel partners.
               </p>
             </div>
 
             <Link
               to="/destinations"
-              className="mt-4 md:mt-0 inline-flex items-center gap-1.5 text-sm font-bold text-[#002050] hover:text-[#C80818] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-navy-primary hover:text-red-brand transition-colors min-h-11 px-2 -ml-2 md:ml-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-primary"
             >
               <span>View All Destinations</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
 
-          {/* Bento Grid */}
           <BentoGrid>
             {featuredDestinations.map((dest) => (
               <BentoCard
                 key={dest.id}
+                to={`/destinations/${dest.slug}`}
                 title={dest.name}
                 subtitle={dest.tagline}
                 price={dest.startingPrice}
@@ -213,58 +221,60 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry }) => {
                 rating={dest.rating}
                 imageSrc={dest.heroImage}
                 span={dest.bentoSpan || 'standard'}
-                badgeText={dest.isFeatured ? 'Trending' : undefined}
-                onClick={() => navigate(`/destinations/${dest.slug}`)}
+                badgeText="Trending"
               />
             ))}
           </BentoGrid>
-
         </div>
       </section>
 
       {/* 3.0 FEATURED HOLIDAY PACKAGES */}
-      <section className="py-20 bg-white border-t border-[#E1E7EF]">
+      <section className="py-20 bg-white border-t border-border-gray">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 text-left">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 text-left">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#C80818] uppercase tracking-wider mb-2">
-                <span>Handcrafted Itineraries</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-[#002050] leading-tight">
-                Featured Holiday Packages
+              <span className="text-xs font-medium text-red-brand block mb-2">
+                Itineraries
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-medium font-heading text-navy-primary leading-tight tracking-[-0.02em]">
+                Featured holiday packages
               </h2>
-              <p className="mt-2 text-sm text-[#637187] max-w-xl">
-                Complete vacation journeys featuring luxury hotel accommodations, private chauffeur transfers, and guided sightseeing.
+              <p className="mt-2 text-sm text-text-muted max-w-xl">
+                Complete routes covering hotels, private transfers, rail passes, and guided visits.
               </p>
             </div>
 
-            {/* Filter Tabs */}
-            <div className="mt-6 md:mt-0 flex flex-wrap gap-2">
-              {['All', 'Europe', 'Asia', 'Tropical Islands', 'Honeymoon'].map((tab) => (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setActiveTab(tab)}
-                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-                    activeTab === tab
-                      ? 'bg-[#002050] text-white shadow-xs'
-                      : 'bg-[#F7F9FC] text-[#637187] hover:text-[#002050] border border-[#E1E7EF]'
-                  }`}
-                >
-                  {tab === 'All' ? 'All Packages' : tab}
-                </button>
-              ))}
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter holiday packages">
+              {PACKAGE_TABS.map((tab) => {
+                const isSelected = activeTab === tab;
+                return (
+                  <button
+                    key={tab}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveTab(tab)}
+                    className={`min-h-11 px-4 text-xs font-semibold rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-primary ${
+                      isSelected
+                        ? 'bg-navy-primary text-white shadow-subtle'
+                        : 'bg-canvas-soft text-text-muted hover:text-navy-primary border border-border-gray'
+                    }`}
+                  >
+                    {tab === 'All' ? 'All Packages' : tab}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Package Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredPackages.map((pkg) => (
               <PackageCard
                 key={pkg.id}
                 pkg={pkg}
-                onQuickInquire={(p) => onOpenInquiry({ id: p.id, title: p.title, destination: p.destinationName })}
+                onQuickInquire={(p) =>
+                  onOpenInquiry({ id: p.id, title: p.title, destination: p.destinationName })
+                }
               />
             ))}
           </div>
@@ -273,91 +283,77 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry }) => {
             <Link to="/packages">
               <Button variant="outlineNavy" size="lg">
                 <span>Browse All Holiday Packages</span>
-                <ArrowRight className="w-4 h-4 ml-1" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Button>
             </Link>
           </div>
-
         </div>
       </section>
 
-      {/* 4.0 THE PARIS HOLIDAYS DISTINCTION */}
-      <section className="py-20 bg-[#F7F9FC] border-t border-[#E1E7EF]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          
-          <div className="max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold text-[#C80818] uppercase tracking-wider block mb-2">
-              Why Travel With Us
+      {/* 4.0 HOW WE PLAN */}
+      <section className="py-20 bg-canvas-soft border-t border-border-gray">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
+          <div className="max-w-2xl mb-12">
+            <span className="text-xs font-medium text-red-brand block mb-2">
+              How we work
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-[#002050]">
-              The PARiS Holidays Distinction
+            <h2 className="text-3xl sm:text-4xl font-medium font-heading text-navy-primary tracking-[-0.02em]">
+              Built around your dates, not a group bus
             </h2>
-            <p className="mt-3 text-sm text-[#637187] leading-relaxed">
-              We do not sell pre-packaged group tours off a shelf. Every detail is calibrated around your pace, preferences, and passions.
+            <p className="mt-3 text-sm text-text-muted leading-relaxed">
+              Every route is quoted around your preferred departure airport, pacing, and hotel tier.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
-            
-            <div className="p-6 bg-white rounded-2xl border border-[#E1E7EF] shadow-xs hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 rounded-xl bg-[#EAF0F8] text-[#002050] flex items-center justify-center mb-5 font-bold">
-                <Compass className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold font-heading text-[#002050]">100% Tailor-Made</h3>
-              <p className="mt-2 text-xs text-[#637187] leading-relaxed">
-                Flexible start dates, custom route alterations, and private vehicles so you never share your vacation with strangers.
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+            <div className="p-6 bg-white rounded-2xl border border-border-gray shadow-subtle">
+              <Compass className="w-5 h-5 text-text-muted mb-4" strokeWidth={1.5} aria-hidden="true" />
+              <h3 className="text-base font-semibold font-heading text-navy-primary">Private routes</h3>
+              <p className="mt-2 text-sm text-text-muted leading-relaxed">
+                Flexible start dates and private vehicles for your traveling party alone.
               </p>
             </div>
 
-            <div className="p-6 bg-white rounded-2xl border border-[#E1E7EF] shadow-xs hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 rounded-xl bg-[#FCEBED] text-[#C80818] flex items-center justify-center mb-5 font-bold">
-                <Award className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold font-heading text-[#002050]">Handpicked 5-Star Stays</h3>
-              <p className="mt-2 text-xs text-[#637187] leading-relaxed">
-                We personally inspect our partner palaces, boutique villas, and overwater suites to ensure uncompromising quality.
+            <div className="p-6 bg-white rounded-2xl border border-border-gray shadow-subtle">
+              <Award className="w-5 h-5 text-text-muted mb-4" strokeWidth={1.5} aria-hidden="true" />
+              <h3 className="text-base font-semibold font-heading text-navy-primary">Vetted stays</h3>
+              <p className="mt-2 text-sm text-text-muted leading-relaxed">
+                4- and 5-star partner hotels, alpine lodges, and overwater villas.
               </p>
             </div>
 
-            <div className="p-6 bg-white rounded-2xl border border-[#E1E7EF] shadow-xs hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 rounded-xl bg-[#EAF0F8] text-[#002050] flex items-center justify-center mb-5 font-bold">
-                <HeartHandshake className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold font-heading text-[#002050]">Dedicated Concierge</h3>
-              <p className="mt-2 text-xs text-[#637187] leading-relaxed">
-                Direct WhatsApp and telephone access to your personal travel specialist before, during, and after your trip.
+            <div className="p-6 bg-white rounded-2xl border border-border-gray shadow-subtle">
+              <HeartHandshake className="w-5 h-5 text-text-muted mb-4" strokeWidth={1.5} aria-hidden="true" />
+              <h3 className="text-base font-semibold font-heading text-navy-primary">One trip desk</h3>
+              <p className="mt-2 text-sm text-text-muted leading-relaxed">
+                Direct WhatsApp and phone contact before, during, and after travel.
               </p>
             </div>
 
-            <div className="p-6 bg-white rounded-2xl border border-[#E1E7EF] shadow-xs hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 rounded-xl bg-[#FCEBED] text-[#C80818] flex items-center justify-center mb-5 font-bold">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold font-heading text-[#002050]">Transparent Pricing</h3>
-              <p className="mt-2 text-xs text-[#637187] leading-relaxed">
-                Clear itemized inclusions. No surprise resort fees, no hidden transfers, and complete financial peace of mind.
+            <div className="p-6 bg-white rounded-2xl border border-border-gray shadow-subtle">
+              <ShieldCheck className="w-5 h-5 text-text-muted mb-4" strokeWidth={1.5} aria-hidden="true" />
+              <h3 className="text-base font-semibold font-heading text-navy-primary">Itemized pricing</h3>
+              <p className="mt-2 text-sm text-text-muted leading-relaxed">
+                Inclusions, exclusions, and local taxes listed before you commit.
               </p>
             </div>
-
           </div>
-
         </div>
       </section>
 
       {/* 5.0 SEASONAL CAMPAIGN BANNER */}
-      <section className="py-16 bg-[#001638] text-white">
+      <section className="py-16 bg-navy-deep text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#002050] to-[#001638] border border-white/10 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 text-left">
-            
+          <div className="rounded-2xl bg-navy-primary border border-white/10 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 text-left">
             <div className="space-y-4 max-w-xl">
               <Badge variant="subtleRed" size="md">
-                Early-Bird Offer • Summer 2027
+                Summer 2027 planning
               </Badge>
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-heading text-white leading-tight">
-                Reserve Your Summer 2027 European Grand Tour Today
-              </h3>
-              <p className="text-sm text-gray-300 leading-relaxed">
-                Lock in early-bird flight pricing, guaranteed Seine-view suites, and complimentary private airport transfers on all bookings confirmed before November 30.
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium font-heading text-white leading-tight tracking-[-0.02em]">
+                Plan your summer 2027 European route
+              </h2>
+              <p className="text-sm text-gray-200 leading-relaxed">
+                Start early for preferred flight routing, river-view suites in Paris, and private rail connections into Switzerland.
               </p>
             </div>
 
@@ -365,73 +361,73 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry }) => {
               <Button
                 variant="accentRed"
                 size="lg"
-                onClick={() => onOpenInquiry({ title: 'Summer 2027 European Grand Tour Special' })}
+                onClick={() =>
+                  onOpenInquiry({ title: 'Summer 2027 European Grand Tour' })
+                }
                 className="w-full sm:w-auto"
               >
-                Claim Exclusive Offer
+                Get a custom quote
               </Button>
-              <Link to="/contact">
-                <Button variant="outlineWhite" size="lg" className="w-full sm:w-auto">
-                  Speak to an Agent
+              <Link to="/contact" className="w-full sm:w-auto">
+                <Button variant="outlineWhite" size="lg" className="w-full">
+                  Speak to an agent
                 </Button>
               </Link>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* 6.0 VERIFIED TRAVELER TESTIMONIALS */}
+      {/* 6.0 TRAVELER TESTIMONIALS */}
       <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          
-          <div className="max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold text-[#C80818] uppercase tracking-wider block mb-2">
-              Authentic Stories
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
+          <div className="max-w-2xl mb-12">
+            <span className="text-xs font-medium text-red-brand block mb-2">
+              Guest notes
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-[#002050]">
-              Loved by Discerning Travelers
+            <h2 className="text-3xl sm:text-4xl font-medium font-heading text-navy-primary tracking-[-0.02em]">
+              From recent trips
             </h2>
-            <p className="mt-3 text-sm text-[#637187]">
-              Read verified reviews from clients who entrusted their holiday dreams to PARiS Holidays.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-            {TESTIMONIALS.map((t) => (
-              <div
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            {testimonials.map((t) => (
+              <figure
                 key={t.id}
-                className="p-6 bg-[#F7F9FC] rounded-2xl border border-[#E1E7EF] flex flex-col justify-between"
+                className="p-6 bg-canvas-soft rounded-2xl border border-border-gray flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center gap-1 mb-4">
+                  <div className="flex items-center gap-1 mb-4" aria-label={`${t.rating} out of 5 stars`}>
                     {[...Array(t.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      <Star key={i} className="w-4 h-4 fill-navy-primary text-navy-primary" aria-hidden="true" />
                     ))}
                   </div>
-                  <p className="text-sm text-[#17243A] italic leading-relaxed">
-                    "{t.quote}"
-                  </p>
+                  <blockquote className="text-sm text-text-primary leading-relaxed">
+                    “{t.quote}”
+                  </blockquote>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E1E7EF] flex items-center gap-3">
+                <figcaption className="mt-6 pt-4 border-t border-border-gray flex items-center gap-3">
                   <img
                     src={t.avatar}
                     alt={t.name}
-                    className="w-10 h-10 rounded-full object-cover border border-[#002050]/20"
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                    className="w-10 h-10 rounded-full object-cover border border-border-gray shrink-0"
                   />
-                  <div>
-                    <h4 className="text-sm font-bold text-[#002050]">{t.name}</h4>
-                    <p className="text-xs text-[#637187]">{t.location} • {t.packageTitle}</p>
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-navy-primary truncate">{t.name}</div>
+                    <div className="text-xs text-text-muted truncate">
+                      {t.location} · {t.packageTitle}
+                    </div>
                   </div>
-                </div>
-              </div>
+                </figcaption>
+              </figure>
             ))}
           </div>
-
         </div>
       </section>
-
     </div>
   );
 };

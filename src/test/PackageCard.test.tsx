@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { describe, it, expect, vi } from 'vitest';
 import { PackageCard } from '../components/packages/PackageCard';
 import { TOUR_PACKAGES } from '../data/mockData';
+import { formatCurrency } from '../lib/format';
 
 describe('PackageCard component', () => {
   const samplePkg = TOUR_PACKAGES[0];
@@ -17,7 +18,7 @@ describe('PackageCard component', () => {
 
     expect(screen.getByText(samplePkg.title)).toBeInTheDocument();
     expect(screen.getByText(`${samplePkg.durationDays}D / ${samplePkg.durationNights}N`)).toBeInTheDocument();
-    expect(screen.getByText(`$${samplePkg.price.toLocaleString()}`)).toBeInTheDocument();
+    expect(screen.getByText(formatCurrency(samplePkg.price))).toBeInTheDocument();
   });
 
   it('triggers onQuickInquire callback when quick inquire button is clicked', async () => {
@@ -36,3 +37,4 @@ describe('PackageCard component', () => {
     expect(handleInquire).toHaveBeenCalledWith(samplePkg);
   });
 });
+

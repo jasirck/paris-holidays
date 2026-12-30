@@ -27,9 +27,9 @@ describe('Button component', () => {
     expect(btn).toBeDisabled();
   });
 
-  it('applies accentRed variant styles', () => {
+  it('applies accentRed semantic token class', () => {
     render(<Button variant="accentRed">Special Offer</Button>);
     const btn = screen.getByRole('button', { name: /special offer/i });
-    expect(btn.className).toContain('bg-[#C80818]');
+    expect(btn.className).toContain('bg-red-brand');
   });
 });

@@ -22,12 +22,13 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(({
 }, ref) => {
   const generatedId = React.useId();
   const selectId = id || generatedId;
+  const errorId = `${selectId}-error`;
 
   return (
     <div className="w-full flex flex-col gap-1.5 text-left">
       {label && (
-        <label htmlFor={selectId} className="text-sm font-semibold text-[#17243A]">
-          {label} {required && <span className="text-[#C80818]">*</span>}
+        <label htmlFor={selectId} className="text-sm font-semibold text-text-primary">
+          {label} {required && <span className="text-red-brand" aria-hidden="true">*</span>}
         </label>
       )}
       <select
@@ -35,8 +36,9 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(({
         id={selectId}
         required={required}
         aria-invalid={Boolean(error)}
-        className={`w-full h-11 px-3.5 py-2 text-sm text-[#17243A] bg-white border rounded-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002050] focus-visible:border-transparent ${
-          error ? 'border-[#C80818] focus-visible:ring-[#C80818]' : 'border-[#E1E7EF] hover:border-[#637187]/40'
+        aria-describedby={error ? errorId : undefined}
+        className={`w-full min-h-11 px-3.5 py-2 text-sm text-text-primary bg-white border rounded-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-primary focus-visible:border-transparent ${
+          error ? 'border-red-brand focus-visible:ring-red-brand' : 'border-border-gray hover:border-text-muted/50'
         } ${className}`}
         {...props}
       >
@@ -47,7 +49,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(({
         ))}
       </select>
       {error && (
-        <p className="text-xs text-[#C80818] font-medium" role="alert">
+        <p id={errorId} className="text-xs text-red-brand font-medium" role="alert">
           {error}
         </p>
       )}

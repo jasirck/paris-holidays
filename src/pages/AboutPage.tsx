@@ -1,80 +1,87 @@
+import React from 'react';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export interface AboutPageProps {
   onOpenInquiry: () => void;
 }
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
+  useDocumentMeta({
+    title: 'About Us | PARiS Holidays',
+    description:
+      'Discover the PARiS Holidays philosophy: Dream. Plan. Travel. Private, tailor-made luxury travel crafted with architectural precision.',
+  });
+
   return (
-    <div className="w-full bg-[#F7F9FC] pb-20">
-      
-      {/* Hero Header */}
-      <section className="bg-[#002050] text-white py-20 text-center relative overflow-hidden">
+    <div className="w-full bg-canvas-soft pb-20">
+      <section className="bg-navy-primary text-white py-20 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <Badge variant="subtleRed" size="md">
             The PARiS Holidays Story
           </Badge>
-          <h1 className="text-3xl sm:text-5xl font-extrabold font-heading tracking-tight">
-            Curating Extraordinary Journeys Since 2012
+          <h1 className="text-3xl sm:text-5xl font-medium font-heading tracking-[-0.025em]">
+            Planning private travel since 2012
           </h1>
           <p className="text-sm sm:text-base text-gray-200 max-w-2xl mx-auto leading-relaxed">
-            Founded with a passion for European elegance and global wanderlust, PARiS Holidays elevates travel into an art form.
+            Built with a passion for European elegance and global discovery, PARiS Holidays elevates travel planning into an effortless, tailored experience.
           </p>
         </div>
       </section>
 
-      {/* Philosophy Section */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
-        <div className="bg-white rounded-2xl border border-[#E1E7EF] shadow-lg p-8 sm:p-12 text-left space-y-8">
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-[#E1E7EF] pb-10">
+        <div className="bg-white rounded-2xl border border-border-gray shadow-elevated p-8 sm:p-12 text-left space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-border-gray pb-10">
             <div className="space-y-2">
-              <span className="text-2xl font-bold font-mono text-[#C80818]">01. DREAM</span>
-              <h3 className="text-base font-bold font-heading text-[#002050]">Inspiration Without Limits</h3>
-              <p className="text-xs text-[#637187] leading-relaxed">
-                Whether it is watching the sunset over the Amalfi cliffs or sleeping in an overwater villa in the Maldives, your dream is our blueprint.
+              <span className="text-sm font-semibold font-heading tabular-nums text-red-brand">01 · Dream</span>
+              <h2 className="text-base font-bold font-heading text-navy-primary">Inspiration Without Limits</h2>
+              <p className="text-sm text-text-muted leading-relaxed">
+                Whether watching the sunset over the Amalfi cliffs or unwinding in an overwater villa in the Maldives, your vision is our blueprint.
               </p>
             </div>
 
             <div className="space-y-2">
-              <span className="text-2xl font-bold font-mono text-[#002050]">02. PLAN</span>
-              <h3 className="text-base font-bold font-heading text-[#002050]">Architectural Precision</h3>
-              <p className="text-xs text-[#637187] leading-relaxed">
-                We handle every connection, luxury hotel room allocation, and private curator reservation with zero friction.
+              <span className="text-sm font-semibold font-heading tabular-nums text-navy-primary">02 · Plan</span>
+              <h2 className="text-base font-bold font-heading text-navy-primary">Architectural Precision</h2>
+              <p className="text-sm text-text-muted leading-relaxed">
+                We coordinate every flight connection, luxury hotel suite, and private guide reservation with transparent pricing upfront.
               </p>
             </div>
 
             <div className="space-y-2">
-              <span className="text-2xl font-bold font-mono text-[#C80818]">03. TRAVEL</span>
-              <h3 className="text-base font-bold font-heading text-[#002050]">Seamless Arrival</h3>
-              <p className="text-xs text-[#637187] leading-relaxed">
-                From airport chauffeur greet to 24/7 dedicated on-ground concierge support, you are cared for every moment.
+              <span className="text-sm font-semibold font-heading tabular-nums text-red-brand">03 · Travel</span>
+              <h2 className="text-base font-bold font-heading text-navy-primary">Seamless Arrival</h2>
+              <p className="text-sm text-text-muted leading-relaxed">
+                From airport chauffeur greeting to 24/7 dedicated on-ground concierge support, you are cared for throughout your journey.
               </p>
             </div>
           </div>
 
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold font-heading text-[#002050]">
+            <h2 className="text-2xl font-bold font-heading text-navy-primary">
               Our Promise to Discerning Travelers
             </h2>
-            <p className="text-sm text-[#17243A] leading-relaxed">
-              At PARiS Holidays, we believe that true luxury lies in privacy, personalized access, and seamless execution. We do not sell mass group tours. Instead, our private clients enjoy hand-selected 4-star and 5-star properties, licensed expert guides, and private luxury transfers.
+            <p className="text-sm text-text-primary leading-relaxed">
+              At PARiS Holidays, true luxury lies in privacy, personalized access, and seamless execution. Instead of mass group tours, every party enjoys hand-selected 4-star and 5-star properties, licensed local guides, and private transfers.
             </p>
-            <p className="text-sm text-[#17243A] leading-relaxed">
-              Our travel specialists have personally walked every route, tested every hotel bed, and established personal relationships with palace managers and local purveyors.
+            <p className="text-sm text-text-primary leading-relaxed">
+              Our travel specialists work directly with trusted hospitality partners worldwide so every itinerary reflects your exact dates, pace, and interests.
             </p>
           </div>
 
-          <div className="pt-6 border-t border-[#E1E7EF] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="pt-6 border-t border-border-gray flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <img
                 src="/paris_logo.png"
                 alt="PARiS Holidays"
-                className="h-10 w-auto"
+                width={150}
+                height={100}
+                loading="lazy"
+                className="h-11 w-auto object-contain"
               />
-              <span className="text-xs font-semibold text-[#637187]">
-                Licensed International Travel Operator #FR-75008-019
+              <span className="text-xs font-semibold text-text-muted">
+                Registered Travel Operator License #FR-75008-019
               </span>
             </div>
 
@@ -82,10 +89,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
               Start Planning With a Specialist
             </Button>
           </div>
-
         </div>
       </section>
-
     </div>
   );
 };
